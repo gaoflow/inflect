@@ -3017,7 +3017,7 @@ class engine:
             " ".join(
                 itertools.chain(
                     leader,
-                    [inflection(cand, count), prep],  # type: ignore[operator]
+                    [inflection(cand, count) or cand, prep],  # type: ignore[operator]
                     trailer,
                 )
             )
@@ -3240,7 +3240,7 @@ class engine:
 
         mo = PL_SB_POSTFIX_ADJ_STEMS_RE.search(word)
         if mo and mo.group(2) != "":
-            return f"{self._sinoun(mo.group(1), 1, gender=gender)}{mo.group(2)}"
+            return f"{self._sinoun(mo.group(1), 1, gender=gender) or mo.group(1)}{mo.group(2)}"
 
         with contextlib.suppress(ValueError):
             return self._handle_prepositional_phrase(

@@ -88,3 +88,19 @@ def test_unit_open_compound_nouns_classical():
     for singular, plural in test_cases.items():
         assert p.plural(singular) == plural
     p.classical(all=False)
+
+
+def test_singular_noun_handles_words_that_return_false():
+    """singular_noun should not raise TypeError when _sinoun returns False for a word.
+
+    _sinoun returns False for words whose singular form is identical to the
+    plural form (e.g. 'pair'). When such a word appears in a compound noun like
+    'pair of scissors', _handle_long_compounds must not pass the False into a
+    ' '.join() — see #222.
+    """
+    assert p.singular_noun("pair of scissors") == "pair of scissors"
+    assert p.singular_noun("case of diapers") == "case of diapers"
+    assert p.singular_noun("hello out there") == "hello out there"
+    # Also test postfix-adjective compounds where _sinoun returns False
+    # e.g. "attorney-general" should not become "False-general"
+    assert p.singular_noun("attorney-general") == "attorney-general"
