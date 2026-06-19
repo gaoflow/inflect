@@ -3009,6 +3009,8 @@ class engine:
 
         >>> engine()._handle_long_compounds(Words("pair of scissors"), 2)
         'pairs of scissors'
+        >>> engine()._handle_long_compounds(Words("pair of scissors"), 1)
+        'pair of scissors'
         >>> engine()._handle_long_compounds(Words("men beyond hills"), 1)
         'man beyond hills'
         """
@@ -3017,7 +3019,7 @@ class engine:
             " ".join(
                 itertools.chain(
                     leader,
-                    [inflection(cand, count), prep],  # type: ignore[operator]
+                    [cast(str, inflection(cand, count) or cand), prep],
                     trailer,
                 )
             )
